@@ -8,5 +8,80 @@
     "abort": {
       "already_configured": "已安装 Simple Dreams。"
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Simple Dreams 设置",
+        "menu_options": {
+          "light": "浅色模式",
+          "dark": "深色模式",
+          "css": "全局卡片 CSS",
+          "reset": "恢复默认值"
+        }
+      },
+      "light": {
+        "title": "浅色模式",
+        "description": "模糊半径、边框宽度或阴影半径调到 0 即可关闭对应效果。卡片背景需半透明才能看到毛玻璃。设置对使用本主题的所有用户生效。",
+        "data": {
+          "blur": "毛玻璃模糊半径（需 card-mod）",
+          "opacity": "卡片背景不透明度",
+          "radius": "卡片圆角",
+          "border": "边框宽度",
+          "border_opacity": "边框不透明度",
+          "shadow": "阴影模糊半径",
+          "border_color": "边框颜色",
+          "primary": "主题色",
+          "accent": "强调色",
+          "weather": "动态天气图标",
+          "background": "本地背景图片路径",
+          "overrides": "自定义主题变量（YAML）"
+        },
+        "data_description": {
+          "background": "例如 /local/wallpaper.jpg，留空使用内置背景。",
+          "overrides": "每行一个变量，例如 primary-text-color: \"#eeeeee\"。这里的值优先于上方设置。"
+        }
+      },
+      "dark": {
+        "title": "深色模式",
+        "description": "模糊半径、边框宽度或阴影半径调到 0 即可关闭对应效果。卡片背景需半透明才能看到毛玻璃。设置对使用本主题的所有用户生效。",
+        "data": {
+          "blur": "毛玻璃模糊半径（需 card-mod）",
+          "opacity": "卡片背景不透明度",
+          "radius": "卡片圆角",
+          "border": "边框宽度",
+          "border_opacity": "边框不透明度",
+          "shadow": "阴影模糊半径",
+          "border_color": "边框颜色",
+          "primary": "主题色",
+          "accent": "强调色",
+          "weather": "动态天气图标",
+          "background": "本地背景图片路径",
+          "overrides": "自定义主题变量（YAML）"
+        },
+        "data_description": {
+          "background": "例如 /local/wallpaper.jpg，留空使用内置背景。",
+          "overrides": "每行一个变量，例如 primary-text-color: \"#eeeeee\"。这里的值优先于上方设置。"
+        }
+      },
+      "css": {
+        "title": "全局卡片 CSS",
+        "description": "需要 card-mod，对明暗模式同时生效，清空即可移除自定义样式。",
+        "data": {
+          "css": "CSS"
+        },
+        "data_description": {
+          "css": "ha-card { border-style: dashed; }"
+        }
+      },
+      "reset": {
+        "title": "恢复默认值",
+        "description": "确认后将重置明暗两种模式，清除所有自定义 CSS 和主题变量。"
+      }
+    },
+    "error": {
+      "local_path": "请输入以单个 / 开头的本地路径。",
+      "invalid_yaml": "请输入 YAML 键值对，每项为一个简单值。"
+    }
   }
 }

@@ -8,5 +8,80 @@
     "abort": {
       "already_configured": "Simple Dreams is already installed."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Simple Dreams settings",
+        "menu_options": {
+          "light": "Light mode",
+          "dark": "Dark mode",
+          "css": "Global card CSS",
+          "reset": "Restore defaults"
+        }
+      },
+      "light": {
+        "title": "Light mode",
+        "description": "Zero disables blur, borders or shadows. Use a translucent background for visible blur. Changes apply to everyone using this theme.",
+        "data": {
+          "blur": "Backdrop blur (card-mod)",
+          "opacity": "Card background opacity",
+          "radius": "Corner radius",
+          "border": "Border width",
+          "border_opacity": "Border opacity",
+          "shadow": "Shadow blur",
+          "border_color": "Border colour",
+          "primary": "Primary colour",
+          "accent": "Accent colour",
+          "weather": "Animated weather icons",
+          "background": "Local background path",
+          "overrides": "Theme variable overrides (YAML)"
+        },
+        "data_description": {
+          "background": "Example: /local/wallpaper.jpg. Clear to use the bundled image.",
+          "overrides": "One variable per line, e.g. primary-text-color: \"#eeeeee\". These values take priority over the controls above."
+        }
+      },
+      "dark": {
+        "title": "Dark mode",
+        "description": "Zero disables blur, borders or shadows. Use a translucent background for visible blur. Changes apply to everyone using this theme.",
+        "data": {
+          "blur": "Backdrop blur (card-mod)",
+          "opacity": "Card background opacity",
+          "radius": "Corner radius",
+          "border": "Border width",
+          "border_opacity": "Border opacity",
+          "shadow": "Shadow blur",
+          "border_color": "Border colour",
+          "primary": "Primary colour",
+          "accent": "Accent colour",
+          "weather": "Animated weather icons",
+          "background": "Local background path",
+          "overrides": "Theme variable overrides (YAML)"
+        },
+        "data_description": {
+          "background": "Example: /local/wallpaper.jpg. Clear to use the bundled image.",
+          "overrides": "One variable per line, e.g. primary-text-color: \"#eeeeee\". These values take priority over the controls above."
+        }
+      },
+      "css": {
+        "title": "Global card CSS",
+        "description": "Requires card-mod. Applies to both modes. Clear to remove custom styles.",
+        "data": {
+          "css": "CSS"
+        },
+        "data_description": {
+          "css": "ha-card { border-style: dashed; }"
+        }
+      },
+      "reset": {
+        "title": "Restore defaults",
+        "description": "Confirm to reset both modes and remove all custom CSS and variable overrides."
+      }
+    },
+    "error": {
+      "local_path": "Enter a local path starting with a single slash.",
+      "invalid_yaml": "Use a YAML mapping with one scalar value per variable."
+    }
   }
 }

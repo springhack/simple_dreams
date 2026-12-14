@@ -5,7 +5,7 @@ import re
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 
 from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
@@ -26,6 +26,7 @@ class ThemeTests(unittest.IsolatedAsyncioTestCase):
             for config in configs:
                 self.app.router.add_static(config.url_path, config.path)
 
+        self.entry = Mock(options={})
         self.hass = SimpleNamespace(
             config=SimpleNamespace(path=self.root.joinpath),
             data={},
@@ -35,7 +36,7 @@ class ThemeTests(unittest.IsolatedAsyncioTestCase):
         )
 
     async def test_install_reload_and_remove(self):
-        await theme.async_setup_entry(self.hass, None)
+        await theme.async_setup_entry(self.hass, self.entry)
         self.hass.services.async_call.assert_awaited_once_with(
             "frontend", "reload_themes", blocking=True
         )
@@ -51,21 +52,47 @@ class ThemeTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(response.status, 200)
                 image = theme._ROOT / "static" / url.removeprefix("/simple_dreams/")
                 self.assertEqual(await response.read(), image.read_bytes())
-        await theme.async_unload_entry(self.hass, None)
+        await theme.async_unload_entry(self.hass, self.entry)
         self.assertTrue(self.path.exists())
         self.path.write_bytes(theme._managed(b"old version"))
-        await theme.async_setup_entry(self.hass, None)
+        await theme.async_setup_entry(self.hass, self.entry)
         self.assertEqual(self.path.read_text(), text)
         self.hass.http.async_register_static_paths.assert_awaited_once()
-        await theme.async_remove_entry(self.hass, None)
+        await theme.async_remove_entry(self.hass, self.entry)
         self.assertFalse(self.path.exists())
 
     async def test_preserve_manual_edits(self):
-        await theme.async_setup_entry(self.hass, None)
+        await theme.async_setup_entry(self.hass, self.entry)
         edited = self.path.read_bytes() + b"# my edits\n"
         self.path.write_bytes(edited)
         with self.assertRaises(theme.ConfigEntryError):
-            await theme.async_setup_entry(self.hass, None)
+            await theme.async_setup_entry(self.hass, self.entry)
         with self.assertLogs(theme.__name__, level="WARNING"):
-            await theme.async_remove_entry(self.hass, None)
+            await theme.async_remove_entry(self.hass, self.entry)
         self.assertEqual(self.path.read_bytes(), edited)
+
+    async def test_update_listener_and_reset(self):
+        await theme.async_setup_entry(self.hass, self.entry)
+        listener = self.entry.add_update_listener.call_args.args[0]
+        self.entry.options = {
+            "dark": {"blur": 24, "opacity": 35, "radius": 12, "shadow": 0},
+            "light": {"blur": 0, "weather": False, "border": 3},
+            "css": "ha-card { color: red; }",
+        }
+        await listener(self.hass, self.entry)
+        result = yaml.safe_load(self.path.read_text())["Simple Dreams"]
+        self.assertEqual(result["card-mod-theme"], "Simple Dreams")
+        self.assertIn("backdrop-filter", result["card-mod-card"])
+        self.assertIn("color: red", result["card-mod-card"])
+        dark, light = result["modes"]["dark"], result["modes"]["light"]
+        self.assertEqual(dark["simple-dreams-filter"], "blur(24px)")
+        self.assertEqual(light["simple-dreams-filter"], "none")
+        self.assertEqual(dark["ha-card-background"], "rgba(26, 40, 55, 0.35)")
+        self.assertEqual(dark["ha-card-border-radius"], "12px")
+        self.assertEqual(dark["ha-card-box-shadow"], "none")
+        self.assertEqual(light["ha-card-border-width"], "3px")
+        self.assertNotIn("weather-icon-sunny", light)
+        self.assertIn("weather-icon-sunny", dark)
+        self.entry.options = {}
+        await listener(self.hass, self.entry)
+        self.assertEqual(self.path.read_bytes(), theme._managed(theme.render_theme({})))

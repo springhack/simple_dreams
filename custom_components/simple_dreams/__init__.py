@@ -10,6 +10,8 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryError
 
+from .theme import render_theme
+
 DOMAIN = "simple_dreams"
 _ROOT = Path(__file__).parent
 _THEME = "simple_dreams_managed.yaml"
@@ -21,7 +23,7 @@ def _managed(content: bytes) -> bytes:
     return f"# Managed by Simple Dreams: {digest}\n".encode() + content
 
 
-def _sync_theme(path: Path, *, remove: bool = False) -> bool:
+def _sync_theme(path: Path, options=None, *, remove: bool = False) -> bool:
     """Only update or delete unmodified files created by this integration."""
     try:
         old = path.read_bytes()
@@ -38,7 +40,7 @@ def _sync_theme(path: Path, *, remove: bool = False) -> bool:
         path.unlink()
         return True
 
-    new = _managed((_ROOT / "theme.yaml").read_bytes())
+    new = _managed(render_theme(options))
     if old == new:
         return False
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -61,10 +63,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
         hass.data[DOMAIN] = True
 
-    path = Path(hass.config.path("themes", _THEME))
-    await hass.async_add_executor_job(_sync_theme, path)
-    await hass.services.async_call("frontend", "reload_themes", blocking=True)
+    await _async_apply(hass, entry)
+    entry.async_on_unload(entry.add_update_listener(_async_apply))
     return True
+
+
+async def _async_apply(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Regenerate the managed file after an options change."""
+    path = Path(hass.config.path("themes", _THEME))
+    await hass.async_add_executor_job(_sync_theme, path, entry.options)
+    await hass.services.async_call("frontend", "reload_themes", blocking=True)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

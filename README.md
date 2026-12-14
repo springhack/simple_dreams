@@ -71,6 +71,34 @@ modes work without internet access. Home Assistant serves the bundled artwork
 at `/simple_dreams/` over your existing connection. Only the images in the
 integration's `static/` directory are public. No files need to be copied to `www/`.
 
+## Configure the theme
+
+Open **Settings → Devices & services → Simple Dreams → Configure**.
+Choose **Light mode** or **Dark mode**. Saving updates the theme for everyone
+using Simple Dreams without restarting Home Assistant.
+
+| Slider | Range |
+| --- | --- |
+| Backdrop blur | 0–50 px |
+| Card background opacity | 0–100% |
+| Corner radius | 0–40 px |
+| Border width | 0–10 px |
+| Border opacity | 0–100% |
+| Shadow blur | 0–50 px |
+
+Set blur, border width or shadow blur to zero to disable that effect.
+For frosted glass, install [card-mod](https://github.com/thomasloven/lovelace-card-mod)
+and try **20 px blur** with **20% background opacity**. Blur starts at zero.
+Cards with opaque backgrounds or their own styling may hide the effect.
+
+Each mode also has colour pickers, a weather icon toggle and a local background
+path such as `/local/wallpaper.jpg`. Clear the path to use the bundled image.
+Advanced users can override individual theme variables with a flat YAML mapping.
+Overrides take priority over the sliders.
+
+**Global card CSS** applies to both modes through card-mod. **Restore defaults**
+clears both modes, their overrides and global CSS. Options survive HACS updates.
+
 ## Updates and removal
 
 Update through HACS and restart Home Assistant. The integration maintains
@@ -117,16 +145,9 @@ Lets you apply CSS to Home Assistant UI elements for glass/blur, borders, and po
 - **Repo:** `thomasloven/lovelace-card-mod`
 - **Install (HACS → Frontend):** Search “card-mod”, install, then **Reload** resources.
 
-#### Per-card glass effect (simple)
-Add this to any card’s YAML to create a soft, frosted glass effect:
+Use the backdrop blur slider in the integration options to style compatible
+cards across all dashboards. Remove any old per-card blur rules to avoid conflicts.
 
-```yaml
-card_mod:
-  style: |
-    ha-card {
-      backdrop-filter: blur(20px);
-    }
-```
 ### 3) Simple Swipe Card
 Create horizontal or vertical swipeable stacks to keep the top area clean while giving quick access to related cards.
 
