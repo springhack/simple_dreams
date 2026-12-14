@@ -48,50 +48,46 @@ frontend:
   themes: !include_dir_merge_named themes
 ```
 
-## 2) Install with HACS
+## 2) Install the integration
+
+**Migrating from the previous Theme repository?** Remove the old download in
+HACS and remove its custom repository listing before adding it again as an
+integration. If you installed the old YAML manually, move it outside `themes/`.
+Keep a backup of any customisations.
 
 1. Open **HACS → ⋮ → Custom repositories**.
-2. Enter `https://github.com/springhack/simple_dreams`, select **Theme** and click **Add**.
-3. Search for **Simple Dreams** in HACS, open it and select **Download**.
+2. Add `https://github.com/springhack/simple_dreams` with type **Integration**.
+3. Find **Simple Dreams**, select **Download** and restart Home Assistant.
+4. Open **Settings → Devices & services → Add integration**, search for
+   **Simple Dreams** and confirm the installation.
 
-If you previously installed the theme manually, move your old
-`themes/simple_dreams.yaml` outside the themes directory before installing with HACS
-to avoid duplicate theme definitions.
+For a manual installation, copy the entire [simple_dreams](custom_components/simple_dreams)
+directory into `/config/custom_components/`, restart and complete step 4.
 
-### Manual installation and offline use
+## 3) Apply the theme
 
-For a manual installation, copy [simple_dreams.yaml](themes/simple_dreams.yaml)
-into your Home Assistant `themes/` directory.
+Select **Simple Dreams** in your Home Assistant profile. Both light and dark
+modes work without internet access. Home Assistant serves the bundled artwork
+at `/simple_dreams/` over your existing connection. Only the images in the
+integration's `static/` directory are public. No files need to be copied to `www/`.
 
-By default, each browser or companion app loads the backgrounds and animated
-weather icons from GitHub. HACS does not copy files into `www/`.
-For an offline installation, use the manual method, copy [www/simple_dreams](www/simple_dreams)
-into your Home Assistant `www/` directory and replace every occurrence of
-`https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/` in the YAML with
-`/local/simple_dreams/`. Restart Home Assistant if you just created `www/`.
-HACS updates overwrite edits to managed files.
+## Updates and removal
 
-## 3) Reload themes
-- Go to **Developer Tools → YAML → Reload Themes**  
-  *or* restart Home Assistant.
+Update through HACS and restart Home Assistant. The integration maintains
+`themes/simple_dreams_managed.yaml`. Move any edited copy outside `themes/`
+before updating. The integration leaves modified files untouched.
 
----
+To uninstall, remove Simple Dreams from **Settings → Devices & services**
+first so it can delete its generated YAML. Then remove the download in HACS
+and restart to clear the static route.
 
-## 4) Apply the theme
-- Open **Profile** (click your username in the sidebar) → **General** → **Theme**
-- Select **Simple Dreams**
+## Troubleshooting
 
-### Optional
-- In **Profile → General**, set **Theme** to **Auto** to follow your device’s light/dark setting.  
-  - Alternatively, switch themes via automations at **sunset/sunrise**, on a **schedule**, or based on context. For example, you might enter **Dark Mode** when starting a movie or when setting a specific room ambience.
-- In the same **Profile** screen, enable **Always hide the sidebar** for a cleaner, kiosk-like display.
-
----
-
-## Common pitfalls & fixes
-- **Theme not listed** → Ensure the `frontend:` section above exists, YAML is valid, then Reload Themes or restart.
-- **Background not loading** → Check that your browser can reach `raw.githubusercontent.com`, or follow the offline instructions above.
-- **Mobile cache** → Hard refresh the app or clear the app cache if changes don’t appear.
+- If the theme is missing, check the `frontend` setting above, restart and
+  verify that the integration is configured.
+- If the background is missing, open
+  `/simple_dreams/backgrounds/simple_dreams_light.jpg` on your Home Assistant
+  server and check for an older Simple Dreams YAML file in `themes/`.
 
 ---
 

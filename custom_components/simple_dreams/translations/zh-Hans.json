@@ -1,0 +1,12 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "将 Simple Dreams 安装到 themes 目录，并由本机提供图片。请先在 configuration.yaml 的 `frontend:` 下配置 `themes: !include_dir_merge_named themes`，并移除旧版同名主题。"
+      }
+    },
+    "abort": {
+      "already_configured": "已安装 Simple Dreams。"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Install Simple Dreams in the themes directory and serve images locally. Enable `themes: !include_dir_merge_named themes` under `frontend:` in configuration.yaml and remove any older copy of this theme first."
+      }
+    },
+    "abort": {
+      "already_configured": "Simple Dreams is already installed."
+    }
+  }
+}

@@ -16,7 +16,7 @@ Simple Dreams:
       # Change the value below 6px to 0px to remove the rounded corners
       ha-card-border-radius: 6px
       # Background
-      background-image: "url('https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/backgrounds/simple_dreams_dark.jpg')"
+      background-image: "url('/simple_dreams/backgrounds/simple_dreams_dark.jpg')"
       lovelace-background: "var(--background-image) center bottom / 100% no-repeat fixed, #08101e"
       
       # Main colors
@@ -100,20 +100,20 @@ Simple Dreams:
       table-row-background-color: var(--divider-color)
       table-row-alternative-background-color: var(--secondary-color)
       # Animated weather icons
-      weather-icon-clear-night: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/clear-night.gif")
-      weather-icon-cloudy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/cloudy.gif")
-      weather-icon-fog: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/fog.gif")
-      weather-icon-lightning: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/lightning.gif")
-      weather-icon-lightning-rainy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/lightning-rainy.gif")
-      weather-icon-partlycloudy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/partly-cloudy-night.gif")
-      weather-icon-pouring: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/heavy_rain.gif")
-      weather-icon-rainy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/rain.gif")
-      weather-icon-hail: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/hail.gif")
-      weather-icon-snowy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/snowy.gif")
-      weather-icon-snowy-rainy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/snowy-rainy.gif")
-      weather-icon-sunny: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/sunny.gif")
-      weather-icon-windy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/windy.gif")
-      weather-icon-windy-variant: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/windy.gif")
+      weather-icon-clear-night: url("/simple_dreams/weather_icons/clear-night.gif")
+      weather-icon-cloudy: url("/simple_dreams/weather_icons/cloudy.gif")
+      weather-icon-fog: url("/simple_dreams/weather_icons/fog.gif")
+      weather-icon-lightning: url("/simple_dreams/weather_icons/lightning.gif")
+      weather-icon-lightning-rainy: url("/simple_dreams/weather_icons/lightning-rainy.gif")
+      weather-icon-partlycloudy: url("/simple_dreams/weather_icons/partly-cloudy-night.gif")
+      weather-icon-pouring: url("/simple_dreams/weather_icons/heavy_rain.gif")
+      weather-icon-rainy: url("/simple_dreams/weather_icons/rain.gif")
+      weather-icon-hail: url("/simple_dreams/weather_icons/hail.gif")
+      weather-icon-snowy: url("/simple_dreams/weather_icons/snowy.gif")
+      weather-icon-snowy-rainy: url("/simple_dreams/weather_icons/snowy-rainy.gif")
+      weather-icon-sunny: url("/simple_dreams/weather_icons/sunny.gif")
+      weather-icon-windy: url("/simple_dreams/weather_icons/windy.gif")
+      weather-icon-windy-variant: url("/simple_dreams/weather_icons/windy.gif")
       # Shadown
       ha-card-box-shadow: "0px 0px 3px 0px #0d141c"
       # HACS
@@ -156,10 +156,8 @@ Simple Dreams:
       paper-font-title_-_font-family: "var(--primary-font-family)"
       ha-card-header-font-family: "var(--primary-font-family)"
 
-
-      ha-card-border-radius: 6px
       # Background
-      background-image: "url('https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/backgrounds/simple_dreams_light.jpg')"
+      background-image: "url('/simple_dreams/backgrounds/simple_dreams_light.jpg')"
       lovelace-background: "var(--background-image) center bottom / 100% no-repeat fixed, #efd6ae"
       # Main colors
       primary-color: rgb(231, 144, 100)
@@ -245,20 +243,20 @@ Simple Dreams:
       table-row-background-color: var(--divider-color)
       table-row-alternative-background-color: rgba(189, 195, 199,0.15)
       # Animated weather icons
-      weather-icon-clear-night: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/clear-night.gif")
-      weather-icon-cloudy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/cloudy.gif")
-      weather-icon-fog: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/fog.gif")
-      weather-icon-lightning: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/lightning.gif")
-      weather-icon-lightning-rainy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/lightning-rainy.gif")
-      weather-icon-partlycloudy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/partly-cloudy-day.gif")
-      weather-icon-pouring: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/heavy_rain.gif")
-      weather-icon-rainy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/rain.gif")
-      weather-icon-hail: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/hail.gif")
-      weather-icon-snowy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/snowy.gif")
-      weather-icon-snowy-rainy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/snowy-rainy.gif")
-      weather-icon-sunny: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/sunny.gif")
-      weather-icon-windy: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/windy.gif")
-      weather-icon-windy-variant: url("https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/weather_icons/windy.gif")
+      weather-icon-clear-night: url("/simple_dreams/weather_icons/clear-night.gif")
+      weather-icon-cloudy: url("/simple_dreams/weather_icons/cloudy.gif")
+      weather-icon-fog: url("/simple_dreams/weather_icons/fog.gif")
+      weather-icon-lightning: url("/simple_dreams/weather_icons/lightning.gif")
+      weather-icon-lightning-rainy: url("/simple_dreams/weather_icons/lightning-rainy.gif")
+      weather-icon-partlycloudy: url("/simple_dreams/weather_icons/partly-cloudy-day.gif")
+      weather-icon-pouring: url("/simple_dreams/weather_icons/heavy_rain.gif")
+      weather-icon-rainy: url("/simple_dreams/weather_icons/rain.gif")
+      weather-icon-hail: url("/simple_dreams/weather_icons/hail.gif")
+      weather-icon-snowy: url("/simple_dreams/weather_icons/snowy.gif")
+      weather-icon-snowy-rainy: url("/simple_dreams/weather_icons/snowy-rainy.gif")
+      weather-icon-sunny: url("/simple_dreams/weather_icons/sunny.gif")
+      weather-icon-windy: url("/simple_dreams/weather_icons/windy.gif")
+      weather-icon-windy-variant: url("/simple_dreams/weather_icons/windy.gif")
       # Shadown
       ha-card-box-shadow: "inset 0px 0px 0px 0px var(--divider-color)"
       # HACS

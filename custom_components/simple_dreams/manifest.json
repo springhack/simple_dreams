@@ -1,0 +1,14 @@
+{
+  "domain": "simple_dreams",
+  "name": "Simple Dreams",
+  "codeowners": ["@springhack"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/springhack/simple_dreams",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/springhack/simple_dreams/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}
