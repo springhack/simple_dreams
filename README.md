@@ -37,36 +37,39 @@ Simple Dreams is provided with an elegant background where the bottom portion is
 
 # Installation
 
-## Prerequisites
-- **File Editor** add-on (Settings → Add-on Store).
-- **HACS (Home Assistant Community Store)** — optional but recommended for extra cards/themes with details below
+## 1) Enable themes
 
-> If you don’t have HACS yet, install it via the official HACS guide, then restart Home Assistant.
+Merge this setting into your existing `frontend` section in `configuration.yaml`.
+Create the `themes` directory next to that file if needed. Restart Home Assistant
+if you changed the configuration.
 
----
-
-## 1) Enable themes in Home Assistant
-Add (or confirm) the following in `configuration.yaml`:
-
-~~~yaml
+```yaml
 frontend:
   themes: !include_dir_merge_named themes
-~~~
+```
 
-Restart Home Assistant after saving.
+## 2) Install with HACS
 
----
+1. Open **HACS → ⋮ → Custom repositories**.
+2. Enter `https://github.com/springhack/simple_dreams`, select **Theme** and click **Add**.
+3. Search for **Simple Dreams** in HACS, open it and select **Download**.
 
-## 2) Add the theme files
-1. Create the folder: `/config/themes/`
-2. Place `simple_dreams.yaml` inside `/config/themes/`
-3. Create the folder: `/config/www/simple_dreams/`
-4. Copy the `backgrounds` and `weather_icons` folders into `/config/www/simple_dreams/`  
-   - **Example file:** `/config/www/simple_dreams/backgrounds/uhd_background.webp`
+If you previously installed the theme manually, move your old
+`themes/simple_dreams.yaml` outside the themes directory before installing with HACS
+to avoid duplicate theme definitions.
 
-> `config` is the top folder; depending on how you installed Home Assistant, the folder name/path may be called somthing different (i.e. homeassistant), and will incude your configuration.yaml file
+### Manual installation and offline use
 
----
+For a manual installation, copy [simple_dreams.yaml](themes/simple_dreams.yaml)
+into your Home Assistant `themes/` directory.
+
+By default, each browser or companion app loads the backgrounds and animated
+weather icons from GitHub. HACS does not copy files into `www/`.
+For an offline installation, use the manual method, copy [www/simple_dreams](www/simple_dreams)
+into your Home Assistant `www/` directory and replace every occurrence of
+`https://raw.githubusercontent.com/springhack/simple_dreams/7eb5f8b02244dc7634fc1b9000c05bdad1a9e986/simple_dreams/www/simple_dreams/` in the YAML with
+`/local/simple_dreams/`. Restart Home Assistant if you just created `www/`.
+HACS updates overwrite edits to managed files.
 
 ## 3) Reload themes
 - Go to **Developer Tools → YAML → Reload Themes**  
@@ -87,7 +90,7 @@ Restart Home Assistant after saving.
 
 ## Common pitfalls & fixes
 - **Theme not listed** → Ensure the `frontend:` section above exists, YAML is valid, then Reload Themes or restart.
-- **Background not loading** → Files must be under `/config/www/...` and referenced as `/local/...` in the YAML.
+- **Background not loading** → Check that your browser can reach `raw.githubusercontent.com`, or follow the offline instructions above.
 - **Mobile cache** → Hard refresh the app or clear the app cache if changes don’t appear.
 
 ---
