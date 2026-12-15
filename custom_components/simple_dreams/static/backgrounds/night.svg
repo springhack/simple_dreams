@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="3840" height="2160" viewBox="0 0 1600 900">
+  <title>Simple Dreams — Moonlit valley</title>
+  <defs>
+    <linearGradient id="moon" x2="0.8" y2="1">
+      <stop stop-color="#e8f6ff"/>
+      <stop offset="1" stop-color="#82c5f5"/>
+    </linearGradient>
+    <linearGradient id="moonShade" x2="1" y2=".4">
+      <stop stop-color="#78bce8"/>
+      <stop offset="1" stop-color="#478ac9"/>
+    </linearGradient>
+    <linearGradient id="far" x2="0" y2="1">
+      <stop stop-color="#102741"/>
+      <stop offset="1" stop-color="#193758"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2=".75" y2="1">
+      <stop stop-color="#2d5475"/>
+      <stop offset="1" stop-color="#173757"/>
+    </linearGradient>
+    <linearGradient id="ice" x2=".7" y2="1">
+      <stop stop-color="#5987b2"/>
+      <stop offset="1" stop-color="#365e86"/>
+    </linearGradient>
+    <linearGradient id="valley" x2="0" y2="1">
+      <stop stop-color="#0c223d"/>
+      <stop offset=".48" stop-color="#081b31"/>
+      <stop offset="1" stop-color="#030c1b"/>
+    </linearGradient>
+    <linearGradient id="drift" x2=".12" y2="1">
+      <stop stop-color="#1e4467"/>
+      <stop offset="1" stop-color="#0e2945"/>
+    </linearGradient>
+    <linearGradient id="snow" x2=".1" y2="1">
+      <stop stop-color="#9bbfe2"/>
+      <stop offset="1" stop-color="#5784b0"/>
+    </linearGradient>
+    <linearGradient id="pine" x2=".3" y2="1">
+      <stop stop-color="#91bfe4"/>
+      <stop offset=".55" stop-color="#598bb4"/>
+      <stop offset="1" stop-color="#2c5272"/>
+    </linearGradient>
+    <linearGradient id="fur" x2=".12" y2="1">
+      <stop stop-color="#d6edff"/>
+      <stop offset=".52" stop-color="#a1c7e9"/>
+      <stop offset="1" stop-color="#628fb5"/>
+    </linearGradient>
+    <linearGradient id="shadowFur" x2="0" y2="1">
+      <stop stop-color="#2b506f"/>
+      <stop offset="1" stop-color="#709bbd"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#112d49" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#112d49" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Small conifers along the distant snow line. Origin at ground level. -->
+    <path id="fir" d="M-10 0 Q-5 -6 -4 -13 L-7 -11 Q-3 -18 0 -34
+      Q2 -20 6 -12 L4 -13 Q6 -5 10 0Z"/>
+    <path id="spruce" d="M-5 0 Q-2 -15 -3 -34 Q-16 -24 -40 -25
+      Q-29 -36 -23 -49 Q-31 -45 -39 -47 Q-26 -58 -20 -74
+      Q-33 -69 -42 -71 Q-28 -87 -20 -106 Q-31 -101 -40 -104
+      Q-26 -116 -18 -136 Q-28 -132 -35 -133 Q-21 -147 -14 -165
+      Q-20 -162 -27 -162 Q-15 -174 -11 -190 L-19 -188
+      Q-6 -203 0 -235 Q4 -204 18 -188 L10 -190 Q17 -172 25 -162
+      Q19 -161 13 -165 Q22 -145 34 -133 Q24 -133 17 -136
+      Q27 -114 38 -104 Q30 -101 19 -106 Q30 -84 42 -71
+      Q29 -69 20 -74 Q30 -55 40 -47 Q30 -45 23 -49
+      Q30 -35 40 -25 Q21 -22 4 -34 Q3 -13 6 0Z"/>
+  </defs>
+
+  <path fill="#08101e" d="M0 0H1600V900H0Z"/>
+  <path fill="url(#moon)" d="M72 273 C40 303 65 365 113 345
+    A46 46 0 1 1 72 273Z"/>
+  <path fill="url(#moonShade)" d="M72 273 C40 303 65 365 113 345
+    C69 381 11 306 72 273Z"/>
+
+  <!-- Far peaks and forest. -->
+  <path fill="url(#far)" d="M0 463 Q25 472 80 484 C106 488 130 460 208 524
+    C217 531 243 507 261 515 Q281 521 298 534 L365 511 L430 548
+    L465 540 L556 591 Q608 599 643 620 Q681 606 768 647
+    L873 680 Q1010 626 1063 636 L1128 649 Q1182 633 1232 628
+    Q1272 607 1287 611 L1323 618 L1350 609 L1460 648 L1600 597 V774 H0Z"/>
+  <path fill="#142f50" d="M370 585 Q420 548 463 538 L553 589
+    Q598 594 643 620 C703 604 754 654 871 678
+    C1003 637 1020 622 1128 649 Q1245 661 1311 699 H330Z"/>
+  <path fill="#0d223b" d="M0 567 Q56 580 122 555 L178 550 L345 640 L628 697
+    Q883 694 1070 705 Q1192 714 1238 700 Q1336 658 1447 642 L1600 615 V845 H0Z"/>
+  <path fill="url(#ridge)" d="M0 581 L40 578 L43 572 L48 590
+    C83 574 94 573 119 570 C144 567 161 539 199 551
+    Q213 555 254 575 C307 590 381 636 448 628
+    C498 623 551 657 602 679 L681 716 H0Z"/>
+  <g fill="#244766">
+    <use xlink:href="#fir" transform="translate(313 602) scale(1 1.25)"/>
+    <use xlink:href="#fir" transform="translate(339 611) scale(.94 .71)"/>
+    <use xlink:href="#fir" transform="translate(359 620) scale(.82 .62)"/>
+    <use xlink:href="#fir" transform="translate(366 622) scale(1 .8)"/>
+    <use xlink:href="#fir" transform="translate(394 630) scale(.62 .64)"/>
+    <use xlink:href="#fir" transform="translate(404 632) scale(.95 1.02)"/>
+    <use xlink:href="#fir" transform="translate(433 634) scale(.8 .65)"/>
+    <use xlink:href="#fir" transform="translate(447 634) scale(.5 .45)"/>
+  </g>
+  <path fill="url(#ice)" d="M0 660 C81 652 111 632 197 624
+    Q266 617 342 665 L346 651 L352 670 L371 681 Q402 688 441 701
+    L447 695 L452 699 L458 682 L463 699 L471 695 L474 690 L481 697 L486 688
+    L492 703 L503 700 L507 695 L510 701 L516 693 L519 702 L528 695
+    Q539 697 545 667 Q548 687 557 694 L561 679 L568 689 L575 681 L579 664 L584 681
+    Q590 666 594 638 Q598 662 604 675 L607 686 L613 671 L619 689
+    L624 683 L629 690 L634 676 L638 688 L644 670 L650 692
+    Q708 720 756 726 L409 737 H0Z"/>
+  <path fill="#1b405e" d="M335 715 Q517 736 756 726 L673 755 H347Z"/>
+  <path fill="#163957" d="M917 726 Q1063 685 1191 725 Z"/>
+  <path fill="#13304b" d="M1246 726 Q1329 714 1392 684 L1600 616 V750Z"/>
+  <path fill="url(#valley)" d="M465 758 Q584 761 719 730 Q807 724 875 729
+    C936 718 1028 731 1130 725 Q1265 721 1433 737 L1600 732 V900 H463Z"/>
+
+  <!-- Overlapping snow banks. -->
+  <path fill="#0b2138" d="M0 680 Q108 691 209 718
+    C382 675 574 813 801 840 V900 H0Z"/>
+  <path fill="url(#drift)" d="M0 723 Q73 738 105 757
+    C251 742 275 736 410 773 Q603 813 778 875 L0 900Z"/>
+  <path fill="#0d233b" d="M0 849 C221 794 238 777 396 801
+    Q526 821 756 887 L0 900Z"/>
+  <path fill="url(#ridge)" d="M0 886 C155 854 277 804 376 825
+    Q588 889 720 900 H0Z"/>
+  <path fill="#0d2943" d="M1102 824 Q1247 762 1323 785 L1387 822 L1139 873Z"/>
+  <path fill="url(#drift)" d="M770 839 C914 792 989 804 1116 821
+    L1248 842 L967 900Z"/>
+  <path fill="#224662" d="M1367 799 Q1420 706 1458 785 Q1512 736 1600 755 V832Z"/>
+  <g fill="url(#pine)">
+    <use xlink:href="#spruce" transform="translate(1428 780) scale(.94 .91)"/>
+    <use xlink:href="#spruce" transform="translate(1569 816) scale(1.01 1.07)"/>
+    <use xlink:href="#spruce" transform="translate(1490 789) scale(.96 .99)"/>
+  </g>
+  <path fill="url(#snow)" d="M554 900 Q686 845 805 862 L963 887
+    C1045 875 1094 853 1155 854 Q1235 820 1285 819
+    C1320 810 1360 804 1400 800 C1470 783 1530 773 1600 784 V900Z"/>
+  <path fill="#3e688f" d="M1072 900 Q1205 861 1300 859
+    C1411 846 1438 804 1600 816 V900Z"/>
+
+  <!-- The foxes use local coordinates for the fine contours of the paws and tails. -->
+  <g transform="translate(1220.8333 625) scale(.41666667)">
+    <g fill="url(#shadow)">
+      <ellipse cx="162" cy="474" rx="85" ry="9"/>
+      <ellipse cx="354" cy="438" rx="151" ry="12" transform="rotate(-7 354 438)"/>
+    </g>
+    <g id="fox">
+      <path fill="url(#shadowFur)" d="M225 329 Q245 377 244 430
+        Q245 441 237 444 Q233 446 234 451 L250 450
+        C263 432 255 392 272 349Z"/>
+      <path fill="url(#shadowFur)" d="M321 337 Q325 365 353 389
+        C365 399 351 430 347 432 Q338 434 339 438 L358 438
+        Q372 400 381 394 Q387 388 374 365 L362 327Z"/>
+      <path fill="url(#shadowFur)" d="M382 348 C383 389 409 395 411 424
+        Q406 426 405 431 L421 430 C430 412 416 387 410 361 L402 330Z"/>
+      <path fill="url(#fur)" d="M175 255 Q188 249 192 244 L203 228 L197 191
+        Q214 203 228 218 Q237 205 250 193 Q256 217 249 236
+        Q254 260 262 271 C289 294 334 273 373 283
+        C408 291 417 316 435 343 C456 372 484 387 503 366
+        C514 388 490 412 455 406 Q402 395 402 332
+        C396 357 392 365 407 387 Q416 399 414 420
+        Q408 399 397 393 Q398 412 389 435 L371 436
+        Q373 430 379 429 C397 393 365 379 355 342
+        Q319 364 292 360 Q286 431 278 448 L258 449
+        Q260 444 266 443 C276 431 269 375 263 361
+        Q251 358 237 349 C201 323 211 294 210 268
+        C209 259 184 272 175 255Z"/>
+      <path fill="#5683a7" opacity=".46" d="M245 353 L251 336 L263 361Z"/>
+      <path fill="#e0f3ff" opacity=".45" d="M435 343 C456 372 484 387 503 366
+        Q509 378 501 391 Q479 390 435 343Z"/>
+    </g>
+    <g id="cub">
+      <path fill="url(#shadowFur)" d="M137 421 Q153 435 148 470 L142 475 H160
+        Q157 451 163 416Z"/>
+      <path fill="url(#fur)" d="M118 353 Q132 354 145 347 L154 331
+        Q159 337 160 353 Q164 357 173 357 Q171 368 159 376
+        C163 407 167 413 154 437 Q144 451 148 475 H139
+        L133 455 Q132 476 112 476 C75 476 104 433 121 411
+        Q133 392 134 378 Q124 368 118 353Z"/>
+      <path fill="url(#fur)" d="M102 441 C120 434 137 444 131 463
+        Q126 478 108 476 C90 473 91 454 102 441Z"/>
+    </g>
+  </g>
+</svg>

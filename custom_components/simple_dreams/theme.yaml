@@ -16,7 +16,7 @@ Simple Dreams:
       # Change the value below 6px to 0px to remove the rounded corners
       ha-card-border-radius: 6px
       # Background
-      background-image: "url('/simple_dreams/backgrounds/night-4k.svg')"
+      background-image: "url('/simple_dreams/backgrounds/night.svg')"
       simple-dreams-portrait: "url('/simple_dreams/backgrounds/simple_dreams_dark_portrait.jpg')"
       # Hide the portrait layer above 0.68 width/height. Its native ratio is 852/1846.
       simple-dreams-portrait-width: "clamp(0px, (68vh - 100vw) * 1000, max(100%, 46.2vh))"

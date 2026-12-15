@@ -1,6 +1,5 @@
 """Run with python -m unittest discover -s tests in a Home Assistant environment."""
 
-from base64 import b64decode
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
@@ -11,7 +10,6 @@ from xml.etree import ElementTree
 
 from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
-from PIL import Image
 import yaml
 
 from custom_components import simple_dreams as theme
@@ -38,18 +36,22 @@ class ThemeTests(unittest.IsolatedAsyncioTestCase):
             async_add_executor_job=AsyncMock(side_effect=lambda job, *args: job(*args)),
         )
 
-    def test_dark_landscape_uses_original_4k_source(self):
-        assets = theme._ROOT / "static" / "backgrounds"
+    def test_dark_landscape_is_self_contained_vector_art(self):
         dark = yaml.safe_load(theme.render_theme({}))["Simple Dreams"]["modes"]["dark"]
-        self.assertIn("/simple_dreams/backgrounds/night-4k.svg", dark["background-image"])
-        svg = ElementTree.parse(assets / "night-4k.svg").getroot()
-        self.assertEqual(svg.attrib["viewBox"], "0 0 3840 2160")
-        image = svg.find("{http://www.w3.org/2000/svg}image")
-        uri = image.attrib["{http://www.w3.org/1999/xlink}href"]
-        original = assets / "simple_dreams_dark.jpg"
-        with Image.open(original) as source:
-            self.assertEqual(source.size, (3840, 2160))
-        self.assertEqual(b64decode(uri.split(",", 1)[1], validate=True), original.read_bytes())
+        self.assertIn("/simple_dreams/backgrounds/night.svg", dark["background-image"])
+        svg = ElementTree.parse(theme._ROOT / "static/backgrounds/night.svg").getroot()
+        self.assertEqual(svg.attrib["viewBox"], "0 0 1600 900")
+        ids = {el.get("id") for el in svg.iter() if el.get("id")}
+        self.assertIsNotNone(svg.find(".//{*}path"))
+        for el in svg.iter():
+            self.assertNotIn(el.tag.split("}")[-1], {"image", "filter", "script", "foreignObject"})
+            for attr, value in el.attrib.items():
+                if attr.endswith("href"):
+                    self.assertTrue(value.startswith("#"))
+                    self.assertIn(value[1:], ids)
+                if value.startswith("url("):
+                    self.assertTrue(value.startswith("url(#"))
+                    self.assertIn(value[5:-1], ids)
 
     def test_ios_viewport_background(self):
         for options in ({}, {"dark": {"blur": 20}, "light": {"opacity": 40}}):
