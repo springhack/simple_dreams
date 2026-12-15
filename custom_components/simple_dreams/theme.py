@@ -72,7 +72,10 @@ def render_theme(options):
             for key in list(values):
                 if key.startswith("weather-icon-"):
                     del values[key]
-        values.update(parse_overrides(settings["overrides"]))
+        overrides = parse_overrides(settings["overrides"])
+        if path or "background-image" in overrides:
+            values["simple-dreams-portrait"] = "none"
+        values.update(overrides)
 
     if blur_enabled:
         css = """ha-card {

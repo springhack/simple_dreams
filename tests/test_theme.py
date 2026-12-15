@@ -45,6 +45,19 @@ class ThemeTests(unittest.IsolatedAsyncioTestCase):
                     self.assertIn("fixed", background.split(" "))
                     self.assertIn("center bottom", background)
 
+    def test_portrait_follows_mode_and_respects_custom_backgrounds(self):
+        modes = yaml.safe_load(theme.render_theme({}))["Simple Dreams"]["modes"]
+        for mode, values in modes.items():
+            self.assertIn(f"{mode}_portrait.jpg", values["simple-dreams-portrait"])
+            self.assertIn("var(--simple-dreams-portrait)", values["lovelace-background"])
+        options = {
+            "dark": {"background": "/local/my.jpg"},
+            "light": {"overrides": "background-image: none"},
+        }
+        modes = yaml.safe_load(theme.render_theme(options))["Simple Dreams"]["modes"]
+        for values in modes.values():
+            self.assertEqual(values["simple-dreams-portrait"], "none")
+
     async def test_install_reload_and_remove(self):
         await theme.async_setup_entry(self.hass, self.entry)
         self.hass.services.async_call.assert_awaited_once_with(
@@ -54,7 +67,7 @@ class ThemeTests(unittest.IsolatedAsyncioTestCase):
         modes = yaml.safe_load(text)["Simple Dreams"]["modes"]
         self.assertEqual(set(modes), {"light", "dark"})
         urls = set(re.findall(r"""url\(['"]([^'"]+)['"]\)""", text))
-        self.assertEqual(len(urls), 16)
+        self.assertEqual(len(urls), 18)
         async with TestClient(TestServer(self.app)) as client:
             for url in urls:
                 self.assertTrue(url.startswith("/simple_dreams/"))

@@ -31,7 +31,7 @@ Simple Dreams is provided with an elegant background where the bottom portion is
     - Bottom: keep the lower 30–40% free of cards, pop-ups, or persistent chips.
 * Density: Favour 2–3 columns on tablets and 3–4 on large screens. One column for phones
 
-> Note: While the theme works on smaller screens in portrait orientation (e.g., phones), it’s primarily optimised for tablets. Ongoing updates will continue to improve the mobile experience.
+Narrow screens automatically use dedicated portrait artwork in both light and dark modes. The theme switches to the wide artwork when the viewport width reaches 68% of its height. If you set a custom background, it stays in place in both orientations.
 
 ---
 

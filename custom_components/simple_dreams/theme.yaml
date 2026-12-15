@@ -17,7 +17,12 @@ Simple Dreams:
       ha-card-border-radius: 6px
       # Background
       background-image: "url('/simple_dreams/backgrounds/simple_dreams_dark.jpg')"
-      lovelace-background: "var(--background-image) center bottom / 100% no-repeat fixed #08101e"
+      simple-dreams-portrait: "url('/simple_dreams/backgrounds/simple_dreams_dark_portrait.jpg')"
+      # Hide the portrait layer above 0.68 width/height. Its native ratio is 852/1846.
+      simple-dreams-portrait-width: "clamp(0px, (68vh - 100vw) * 1000, max(100%, 46.2vh))"
+      lovelace-background: >-
+        var(--simple-dreams-portrait) fixed center bottom / var(--simple-dreams-portrait-width) auto no-repeat,
+        var(--background-image) fixed center bottom / 100% auto no-repeat #08101e
       
       # Main colors
       primary-color: rgba(231, 144, 100, 1)
@@ -158,7 +163,12 @@ Simple Dreams:
 
       # Background
       background-image: "url('/simple_dreams/backgrounds/simple_dreams_light.jpg')"
-      lovelace-background: "var(--background-image) center bottom / 100% no-repeat fixed #efd6ae"
+      simple-dreams-portrait: "url('/simple_dreams/backgrounds/simple_dreams_light_portrait.jpg')"
+      # Hide the portrait layer above 0.68 width/height. Its native ratio is 852/1846.
+      simple-dreams-portrait-width: "clamp(0px, (68vh - 100vw) * 1000, max(100%, 46.2vh))"
+      lovelace-background: >-
+        var(--simple-dreams-portrait) fixed center bottom / var(--simple-dreams-portrait-width) auto no-repeat,
+        var(--background-image) fixed center bottom / 100% auto no-repeat #efd6ae
       # Main colors
       primary-color: rgb(231, 144, 100)
       secondary-color: rgba(52, 152, 219, 1)
