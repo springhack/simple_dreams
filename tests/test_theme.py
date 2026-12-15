@@ -35,6 +35,16 @@ class ThemeTests(unittest.IsolatedAsyncioTestCase):
             async_add_executor_job=AsyncMock(side_effect=lambda job, *args: job(*args)),
         )
 
+    def test_ios_viewport_background(self):
+        for options in ({}, {"dark": {"blur": 20}, "light": {"opacity": 40}}):
+            modes = yaml.safe_load(theme.render_theme(options))["Simple Dreams"]["modes"]
+            for mode, values in modes.items():
+                with self.subTest(mode=mode, options=options):
+                    background = values["lovelace-background"]
+                    # HA splits on spaces to enable its Safari fixed background layer.
+                    self.assertIn("fixed", background.split(" "))
+                    self.assertIn("center bottom", background)
+
     async def test_install_reload_and_remove(self):
         await theme.async_setup_entry(self.hass, self.entry)
         self.hass.services.async_call.assert_awaited_once_with(
