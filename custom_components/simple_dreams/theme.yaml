@@ -162,7 +162,7 @@ Simple Dreams:
       ha-card-header-font-family: "var(--primary-font-family)"
 
       # Background
-      background-image: "url('/simple_dreams/backgrounds/simple_dreams_light.jpg')"
+      background-image: "url('/simple_dreams/backgrounds/day.svg')"
       simple-dreams-portrait: "url('/simple_dreams/backgrounds/simple_dreams_light_portrait.jpg')"
       # Hide the portrait layer above 0.68 width/height. Its native ratio is 852/1846.
       simple-dreams-portrait-width: "clamp(0px, (68vh - 100vw) * 1000, max(100%, 46.2vh))"

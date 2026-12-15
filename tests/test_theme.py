@@ -10,6 +10,7 @@ from xml.etree import ElementTree
 
 from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
+from PIL import Image
 import yaml
 
 from custom_components import simple_dreams as theme
@@ -36,11 +37,23 @@ class ThemeTests(unittest.IsolatedAsyncioTestCase):
             async_add_executor_job=AsyncMock(side_effect=lambda job, *args: job(*args)),
         )
 
-    def test_dark_landscape_is_self_contained_vector_art(self):
-        dark = yaml.safe_load(theme.render_theme({}))["Simple Dreams"]["modes"]["dark"]
-        self.assertIn("/simple_dreams/backgrounds/night.svg", dark["background-image"])
-        svg = ElementTree.parse(theme._ROOT / "static/backgrounds/night.svg").getroot()
-        self.assertEqual(svg.attrib["viewBox"], "0 0 1600 900")
+    def test_brand_icons(self):
+        for name, size in (("icon.png", 256), ("icon@2x.png", 512)):
+            with Image.open(theme._ROOT / "brand" / name) as icon:
+                self.assertEqual(icon.format, "PNG")
+                self.assertEqual(icon.size, (size, size))
+                self.assertEqual(icon.convert("RGBA").getchannel("A").getextrema(), (0, 255))
+
+    def test_landscapes_are_self_contained_vector_art(self):
+        modes = yaml.safe_load(theme.render_theme({}))["Simple Dreams"]["modes"]
+        for mode, name, height in (("light", "day.svg", 990), ("dark", "night.svg", 900)):
+            with self.subTest(mode=mode):
+                self.assertIn(f"/simple_dreams/backgrounds/{name}", modes[mode]["background-image"])
+                svg = ElementTree.parse(theme._ROOT / "static/backgrounds" / name).getroot()
+                self.assertEqual(svg.attrib["viewBox"], f"0 0 1600 {height}")
+                self._check_vector(svg)
+
+    def _check_vector(self, svg):
         ids = {el.get("id") for el in svg.iter() if el.get("id")}
         self.assertIsNotNone(svg.find(".//{*}path"))
         for el in svg.iter():

@@ -1,5 +1,6 @@
-# Introduction
-Simple Dreams — a minimalist Home Assistant theme
+# <img src="custom_components/simple_dreams/brand/icon.png" width="42" alt=""> Simple Dreams
+
+A minimalist Home Assistant theme with vector landscapes for light and dark modes.
 
 ![Light Theme](https://github.com/user-attachments/assets/8aab6d86-6213-49bb-8de9-4f4368dc2764)
 
@@ -114,7 +115,7 @@ and restart to clear the static route.
 - If the theme is missing, check the `frontend` setting above, restart and
   verify that the integration is configured.
 - If the background is missing, open
-  `/simple_dreams/backgrounds/simple_dreams_light.jpg` on your Home Assistant
+  `/simple_dreams/backgrounds/day.svg` on your Home Assistant
   server and check for an older Simple Dreams YAML file in `themes/`.
 
 ---

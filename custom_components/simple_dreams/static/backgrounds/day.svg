@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="3840" height="2376" viewBox="0 0 1600 990">
+  <title>Simple Dreams — Morning on the lake</title>
+  <defs>
+    <linearGradient id="cream" x2="0" y2="1">
+      <stop stop-color="#f5e5c7"/>
+      <stop offset=".65" stop-color="#f9edcf"/>
+      <stop offset="1" stop-color="#f1ddbc"/>
+    </linearGradient>
+    <linearGradient id="mist" x2=".2" y2="1">
+      <stop stop-color="#d4d7bf"/>
+      <stop offset="1" stop-color="#e7e3c8"/>
+    </linearGradient>
+    <linearGradient id="hills" x2=".45" y2="1">
+      <stop stop-color="#75aa98"/>
+      <stop offset="1" stop-color="#649d8d"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#c2d1b9"/>
+      <stop offset="1" stop-color="#b2c4af"/>
+    </linearGradient>
+    <linearGradient id="grove" x2="0" y2="1">
+      <stop stop-color="#418379"/>
+      <stop offset="1" stop-color="#327068"/>
+    </linearGradient>
+    <linearGradient id="meadow" x2="0" y2="1">
+      <stop stop-color="#598975"/>
+      <stop offset="1" stop-color="#4b7e6a"/>
+    </linearGradient>
+    <linearGradient id="coat" x2="1" y2=".2">
+      <stop stop-color="#e58c5e"/>
+      <stop offset="1" stop-color="#f6a674"/>
+    </linearGradient>
+    <!-- The origin of each fir is the foot of the tree. -->
+    <path id="fir" d="M-3 0 L-2 -14 Q-11 -9 -25 -12 Q-16 -18 -13 -25
+      Q-22 -22 -24 -25 Q-16 -31 -11 -40 Q-16 -38 -20 -40
+      Q-12 -47 -9 -55 Q-12 -53 -16 -55 Q-9 -60 -6 -70
+      Q-9 -68 -12 -70 Q-3 -80 0 -104 Q3 -80 12 -70 Q9 -68 6 -70
+      Q9 -60 16 -55 Q13 -53 9 -55 Q13 -46 20 -40 Q16 -38 11 -40
+      Q16 -31 24 -25 Q21 -22 13 -25 Q17 -17 25 -12 Q14 -9 2 -14 L3 0Z"/>
+    <g id="stand">
+      <use xlink:href="#fir" transform="translate(0 3) scale(.77 .83)"/>
+      <use xlink:href="#fir" transform="translate(22 0) scale(.67 .72)"/>
+      <use xlink:href="#fir" transform="translate(40 6) scale(.84 .98)"/>
+      <use xlink:href="#fir" transform="translate(62 4) scale(.64 .73)"/>
+      <use xlink:href="#fir" transform="translate(79 6) scale(.61 .82)"/>
+      <use xlink:href="#fir" transform="translate(100 0) scale(.86 .92)"/>
+      <path d="M-10 -18 L0 -59 L20 -45 L39 -62 L60 -39 L81 -49 L101 -58 L111 -12Z"/>
+    </g>
+    <g id="forest">
+      <use xlink:href="#stand"/>
+      <use xlink:href="#stand" transform="translate(194 7) scale(-.76 .94)"/>
+      <use xlink:href="#stand" transform="translate(212 2) scale(.95 .87)"/>
+    </g>
+    <g id="island">
+      <path d="M782 794 C792 788 807 790 832 782 Q872 777 899 767
+        Q931 755 949 775 Q972 773 993 782 Q1026 789 1009 792 Q950 798 782 794Z"/>
+      <use xlink:href="#stand" transform="translate(872 786) scale(.39 .36)"/>
+      <use xlink:href="#fir" transform="translate(854 788) scale(.23 .27)"/>
+      <use xlink:href="#fir" transform="translate(900 786) scale(.42 .33)"/>
+      <use xlink:href="#fir" transform="translate(919 780) scale(.36 .31)"/>
+      <use xlink:href="#fir" transform="translate(935 781) scale(.52 .36)"/>
+      <use xlink:href="#fir" transform="translate(970 790) scale(.9 .71)"/>
+    </g>
+    <clipPath id="shore">
+      <path d="M0 530 H1600 V824 H1340 L1210 758 H618 L605 789 L521 794 H254 L270 811 H0Z"/>
+    </clipPath>
+    <clipPath id="ripples">
+      <path d="M785 796H1008L996 802L833 803Z M822 805L1003 804L993 814H840Z
+        M827 817L997 815L987 821L839 824Z M842 827L985 824L974 839L864 835Z
+        M947 839L981 841L972 853L951 849Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Warm open sky and long ribbons of cloud. -->
+  <path fill="#efd6ae" d="M0 0H1600V990H0Z"/>
+  <path fill="#edcba5" d="M742 242 C755 214 845 193 797 170
+    Q845 133 896 145 C956 151 965 139 989 160
+    C1021 181 1146 166 1153 207 Q1158 239 1128 240
+    C1080 270 1016 216 965 218 Q880 218 821 261 Q772 284 742 242Z
+    M1600 152 C1539 153 1496 240 1441 240 Q1361 250 1288 280
+    C1254 294 1204 288 1168 330 Q1143 370 1225 386
+    C1302 405 1303 332 1369 348 Q1392 351 1407 321
+    C1420 291 1473 343 1504 314 C1546 283 1530 236 1600 233Z"/>
+  <path fill="url(#cream)" d="M0 244 Q22 223 61 172 C81 144 124 156 146 179
+    C187 235 213 162 252 192 C264 202 257 237 287 237
+    C319 237 335 196 374 214 C401 228 375 261 423 261
+    C496 254 495 265 518 312 Q542 362 589 346
+    C649 320 669 416 716 390 Q729 384 744 368
+    C807 339 810 308 884 346 C954 384 985 340 1041 352
+    C1099 363 1090 412 1137 419 C1186 421 1200 467 1237 460
+    C1274 453 1273 421 1337 435 C1406 450 1392 359 1464 373
+    C1545 393 1530 352 1600 311 V760H0Z"/>
+  <path fill="url(#mist)" d="M0 264 C79 194 108 271 193 244
+    Q257 228 288 281 C318 328 351 300 389 326
+    C432 353 431 419 508 413 C576 403 569 431 627 453
+    C679 473 825 397 917 411 C979 421 994 400 1033 447
+    Q1067 486 1120 481 C1215 467 1198 516 1132 504
+    C1043 480 1037 530 1081 534 Q1126 546 1083 561
+    C1015 578 1141 576 1155 583 C1193 589 1192 575 1226 571
+    C1292 563 1275 512 1348 502 C1393 496 1391 446 1468 451
+    Q1532 457 1600 404 V640 C1481 641 1412 598 1310 698
+    Q1143 713 1149 662 Q1064 706 969 705 L696 694
+    C842 690 704 636 652 648 C588 644 575 619 524 615
+    Q439 581 402 562 C363 551 361 495 304 504
+    C269 510 287 464 244 440 C206 415 169 462 117 434
+    C75 411 61 384 0 417Z"/>
+  <path fill="#dee0c5" d="M0 331 C59 331 83 320 123 320
+    C205 320 168 416 279 390 C348 378 337 459 414 469
+    Q431 470 448 488 C478 522 572 494 524 488
+    C490 483 499 445 557 457 L654 471
+    C708 468 876 414 956 415 Q1025 417 1025 449
+    C1025 473 962 440 912 459 Q861 475 809 502
+    C776 520 748 460 699 487 Q656 512 626 510
+    Q614 582 520 592 Q487 584 467 565
+    C429 539 402 578 368 528 C336 478 297 530 279 486
+    Q255 419 197 435 Q140 457 101 426 Q53 382 0 417Z"/>
+  <path fill="#f5e7c8" d="M385 550 C426 569 446 532 488 569
+    C540 616 528 572 595 606 Q643 626 655 636
+    C678 645 715 597 763 608 Q790 611 803 621
+    C820 633 821 604 861 602 Q893 600 876 580
+    C869 562 893 561 910 571 Q960 591 995 597
+    C1037 604 1029 623 1086 622 C1137 624 1139 654 960 637
+    C934 634 943 650 888 651 C856 652 845 690 790 675
+    C718 653 686 714 602 661 Q497 649 407 609 Q400 568 385 550Z"/>
+  <path fill="#d6dabe" d="M0 620 Q316 638 379 616
+    C420 607 456 647 511 639 C581 628 655 679 693 692
+    L879 708 L962 664 Q1095 675 1168 628 L1335 578
+    C1400 508 1468 596 1548 503 Q1573 481 1600 474 V760 H0Z"/>
+  <path fill="#b6cdb7" d="M417 704 Q586 676 665 690 Q760 698 842 707
+    C938 705 970 688 1059 673 Q1084 670 1119 674
+    C1160 678 1161 635 1259 655 C1344 677 1360 629 1420 627
+    Q1460 626 1480 632 L1600 638 V760H417Z"/>
+  <path fill="url(#hills)" d="M0 556 C46 556 90 522 149 537
+    C194 548 195 592 267 580 Q308 572 347 613
+    C365 635 392 627 435 648 Q473 669 503 665
+    C572 664 612 728 729 729 C798 729 869 689 912 690
+    Q955 674 1011 690 C1043 708 1050 682 1129 714
+    C1217 742 1252 671 1348 683 Q1384 687 1441 669
+    Q1516 649 1600 637 V798H0Z"/>
+  <path fill="#538e81" d="M428 751 C507 732 533 717 597 737
+    Q669 756 728 744 Q844 686 940 723 C1011 723 1061 756 1111 748
+    L1221 727 L1576 673 V768H430Z"/>
+  <g fill="#4b8478">
+    <use xlink:href="#forest" transform="translate(610 742) scale(.42 .46) skewY(17)"/>
+    <use xlink:href="#forest" transform="translate(1154 761) scale(.54 .34) skewY(-9)"/>
+    <use xlink:href="#fir" transform="translate(1321 756) scale(.84 .83)"/>
+    <use xlink:href="#fir" transform="translate(1360 755) scale(1 .85)"/>
+  </g>
+
+  <!-- Lake and reflections. -->
+  <path fill="url(#water)" d="M0 758H1600V990H0Z"/>
+  <path fill="#80ab98" d="M0 758H533L553 776L620 789
+    Q547 792 531 807 L524 833 Q514 800 502 838
+    Q483 806 470 856 Q455 819 439 851 L430 868 L0 892Z"/>
+  <path fill="#77a897" d="M1308 758H1600V913L1295 846 Q1311 800 1308 758Z"/>
+  <g fill="#f5eacd" opacity=".86">
+    <path d="M562 775 Q602 772 684 775 Q629 777 562 775Z M745 774 Q828 771 900 774 Q837 776 745 774Z
+      M980 775 Q1056 772 1101 775 Q1033 777 980 775Z M1113 770 Q1164 768 1198 770 Q1155 772 1113 770Z
+      M1076 787 Q1153 784 1235 787 Q1140 789 1076 787Z M976 803 Q1010 801 1069 803 Q1012 806 976 803Z
+      M1158 806 Q1191 804 1247 806 Q1203 808 1158 806Z M1065 825 Q1113 823 1163 825 Q1114 827 1065 825Z"/>
+    <path opacity=".65" d="M315 824 Q377 822 433 824 Q367 826 315 824Z M436 812 Q502 809 581 811 Q506 813 436 812Z
+      M397 844 Q434 842 450 844 Q418 846 397 844Z M373 835 Q440 832 509 835 Q418 837 373 835Z
+      M467 822 Q534 820 577 822 Q513 824 467 822Z M631 848 Q698 846 749 849 Q709 851 631 848Z"/>
+  </g>
+  <g clip-path="url(#ripples)" fill="#79a492">
+    <use xlink:href="#island" transform="translate(0 1428) scale(1 -.8)"/>
+  </g>
+  <use xlink:href="#island" fill="#386f66"/>
+  <path fill="#275e5d" d="M845 790 Q901 776 957 788 L979 792 L817 793Z"/>
+
+  <!-- Evergreen headlands. -->
+  <g clip-path="url(#shore)">
+    <path fill="#367369" d="M0 663 L160 693 L289 700 L479 758
+      Q533 775 620 789 L0 797Z"/>
+    <g fill="url(#grove)">
+      <use xlink:href="#forest" transform="translate(7 688) scale(.95 1.07) skewY(12)"/>
+      <use xlink:href="#forest" transform="translate(276 744) scale(.75 1.06) skewY(10)"/>
+      <use xlink:href="#fir" transform="translate(525 791) scale(.8 .6)"/>
+    </g>
+    <path fill="#2b655f" d="M0 705 Q108 683 165 710 L344 748 L450 777 L529 795 H0Z"/>
+    <path fill="#327068" d="M1312 823 Q1376 757 1600 727 V827Z"/>
+    <g fill="#2b655f">
+      <use xlink:href="#forest" transform="translate(-23 737) scale(1.3 1.3) skewY(11)"/>
+      <use xlink:href="#stand" transform="translate(357 795) scale(.72 .9) skewY(-4)"/>
+      <use xlink:href="#fir" transform="translate(429 794) scale(1.25 1.09)"/>
+      <use xlink:href="#forest" transform="translate(1330 821) scale(1.12 1.27) skewY(-7)"/>
+    </g>
+  </g>
+  <path fill="#1e5756" d="M0 692 Q141 760 204 745 L272 812 L0 811Z"/>
+  <g fill="#1e5756">
+    <use xlink:href="#stand" transform="translate(-16 766) scale(1.26 1.32) skewY(14)"/>
+    <use xlink:href="#stand" transform="translate(123 793) scale(.96 1.12)"/>
+    <use xlink:href="#fir" transform="translate(217 800) scale(1.3 1.1)"/>
+    <use xlink:href="#fir" transform="translate(1399 890) scale(2.28 2.81)"/>
+    <use xlink:href="#fir" transform="translate(1562 876) scale(2.22 2.65)"/>
+  </g>
+  <use xlink:href="#fir" fill="#184e4f" transform="translate(1471 892) scale(2.74 2.88)"/>
+
+  <!-- Rolling meadow. -->
+  <path fill="#3b7469" d="M932 936 Q1044 887 1118 876
+    C1198 846 1226 862 1278 827 Q1333 837 1398 812 L1600 819 V990H932Z"/>
+  <path fill="url(#meadow)" d="M0 768 C149 773 169 789 271 810
+    C364 824 367 854 460 870 C532 877 578 906 655 916
+    C751 879 884 884 987 897 Q1128 900 1294 960 L1287 990H0Z"/>
+  <path fill="#29665f" d="M0 802 C190 798 167 844 279 864
+    C350 867 379 897 484 918 Q537 930 575 963 L0 929Z"/>
+  <path fill="#658e71" d="M0 860 C68 883 96 835 246 892
+    Q375 904 461 932 Q532 951 645 971 L462 990H0Z"/>
+  <path fill="#387468" d="M0 913 C159 878 203 926 307 949
+    Q416 965 508 991 H0Z"/>
+  <path fill="#225554" d="M405 990 C510 966 559 921 761 965
+    Q832 980 909 955 C968 941 1021 957 1086 935
+    Q1152 913 1230 904 L1365 877 Q1492 845 1600 860 V990Z"/>
+  <path fill="#194948" d="M1056 990 Q1128 959 1186 958
+    C1259 963 1278 930 1358 924 C1448 917 1418 882 1600 913 V990Z"/>
+  <use xlink:href="#fir" transform="translate(1228 916) scale(1.18 .9)" fill="#1b5050"/>
+  <path fill="#2b645f" d="M0 990V963Q23 982 25 967Q28 944 52 964
+    Q60 911 77 958 Q101 928 104 959 Q111 901 129 957
+    Q154 895 148 952 C193 903 186 967 157 972
+    Q181 950 180 972 Q220 919 204 976 Q237 934 219 977
+    Q258 952 233 986 L263 990Z"/>
+
+  <!-- The three swallows, the fox, and the stag. -->
+  <g transform="scale(.4166666667)" fill="#225a59">
+    <path transform="translate(2850 1160)" d="M138 149 Q126 105 142 82 L127 74 L150 74
+      Q155 29 201 31 Q162 61 171 89 Q197 103 194 110 L184 107 L190 116 L165 99
+      Q145 100 138 149Z M40 285 Q31 246 42 224 L29 215 L47 214
+      Q60 175 85 169 L65 222 Q88 238 84 245 L61 235 Q46 239 40 285Z
+      M201 218 Q210 207 229 210 Q231 170 264 149 Q263 158 247 213 L267 220
+      Q257 235 229 224Z"/>
+    <g transform="translate(490 2000)">
+      <ellipse cx="221" cy="164" rx="151" ry="8" transform="rotate(6 221 164)" fill="#214f4a" opacity=".34"/>
+      <path fill="#b96947" d="M166 99 L227 104 Q203 115 184 139 Q179 150 205 167
+        Q182 174 169 152Z M240 115 L274 127 Q249 150 241 167 Q241 178 230 167 Q226 149 240 115Z"/>
+      <path fill="url(#coat)" d="M26 79 C71 91 109 64 149 63
+        C200 62 298 102 312 61 L319 47 L325 65 L332 48
+        Q340 75 355 93 L369 97 Q362 105 339 102 Q317 101 293 129
+        Q299 140 338 177 Q329 184 314 173 L284 144
+        Q259 126 207 118 L181 110 Q155 129 123 133
+        Q113 140 114 159 Q101 158 107 144 L110 129
+        Q135 107 145 71 C112 112 49 131 26 79Z"/>
+      <path fill="#ffe3af" d="M293 129 Q304 92 339 102 Q316 102 293 129Z"/>
+    </g>
+    <path transform="translate(2930 1730)" fill="#174747" d="M133 420 L133 302
+      Q83 278 93 201 C95 176 58 202 55 181 Q53 172 67 171
+      C78 169 83 151 96 152 L84 138 Q55 133 44 110 Q54 124 80 128
+      Q72 119 71 108 Q48 90 53 61 Q58 86 72 94 Q64 70 74 43
+      Q72 66 80 76 L91 63 L88 74 Q103 65 108 43 Q108 78 82 85
+      Q73 114 110 145 C131 138 134 121 132 97 Q143 110 140 128
+      Q172 121 177 88 Q151 68 154 56 Q164 72 180 78 Q181 54 175 35
+      Q190 46 189 79 Q209 77 219 44 Q217 83 188 89
+      Q182 129 143 138 L127 151 Q151 143 157 133 Q157 151 133 161
+      C144 179 131 215 174 221 C225 234 262 201 314 234
+      Q343 263 327 278 L321 271 Q313 304 344 327 L347 401
+      L339 403 Q341 367 322 352 L280 311 L295 339 Q283 377 256 404
+      L246 407 Q275 356 268 348 Q248 339 232 308 L186 308 L181 411
+      L172 412 L160 322 Q143 384 142 420Z"/>
+  </g>
+</svg>
