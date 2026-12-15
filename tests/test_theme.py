@@ -1,14 +1,17 @@
 """Run with python -m unittest discover -s tests in a Home Assistant environment."""
 
+from base64 import b64decode
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, Mock
+from xml.etree import ElementTree
 
 from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
+from PIL import Image
 import yaml
 
 from custom_components import simple_dreams as theme
@@ -34,6 +37,19 @@ class ThemeTests(unittest.IsolatedAsyncioTestCase):
             services=SimpleNamespace(async_call=AsyncMock()),
             async_add_executor_job=AsyncMock(side_effect=lambda job, *args: job(*args)),
         )
+
+    def test_dark_landscape_uses_original_4k_source(self):
+        assets = theme._ROOT / "static" / "backgrounds"
+        dark = yaml.safe_load(theme.render_theme({}))["Simple Dreams"]["modes"]["dark"]
+        self.assertIn("/simple_dreams/backgrounds/night-4k.svg", dark["background-image"])
+        svg = ElementTree.parse(assets / "night-4k.svg").getroot()
+        self.assertEqual(svg.attrib["viewBox"], "0 0 3840 2160")
+        image = svg.find("{http://www.w3.org/2000/svg}image")
+        uri = image.attrib["{http://www.w3.org/1999/xlink}href"]
+        original = assets / "simple_dreams_dark.jpg"
+        with Image.open(original) as source:
+            self.assertEqual(source.size, (3840, 2160))
+        self.assertEqual(b64decode(uri.split(",", 1)[1], validate=True), original.read_bytes())
 
     def test_ios_viewport_background(self):
         for options in ({}, {"dark": {"blur": 20}, "light": {"opacity": 40}}):
